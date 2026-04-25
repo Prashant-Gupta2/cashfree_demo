@@ -1,20 +1,19 @@
+// server.js
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
 const { connectDB, sequelize } = require("./config/db");
-const paymentRoutes = require("./routes/paymentRoutes");
+const routes = require("./routes/paymentRoutes");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use("/", routes);
 
-app.use("/", paymentRoutes);
-
-const startServer = async () => {
-  await connectDB(); 
-
+const start = async () => {
+  await connectDB();
   await sequelize.sync();
 
   app.listen(process.env.PORT, () => {
@@ -22,4 +21,4 @@ const startServer = async () => {
   });
 };
 
-startServer();
+start();
